@@ -1,0 +1,52 @@
+name: Build Android APK (Godot)
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack all zips and merge
+        run: |
+          if ls *.zip >/dev/null 2>&1; then
+            rm -rf /tmp/ex; mkdir -p /tmp/ex
+            for Z in $(ls *.zip | sort); do unzip -qo "$Z" -d /tmp/ex; done
+            D=$(dirname "$(find /tmp/ex -name project.godot | head -1)")
+            cp -a "$D"/. .
+          fi
+          ls
+      - name: Setup templates + signing + Android settings
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates
+          cp -r /root/.local/share/godot/export_templates/* ~/.local/share/godot/export_templates/ || true
+          # FIXED signing key: every build is signed the same, so it installs OVER the old app (keeps saves)
+          if [ -f signing/debug.keystore ]; then cp signing/debug.keystore /tmp/debug.keystore; else
+            keytool -genkey -keystore /tmp/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"; fi
+          # version code goes up every build (required for update-over-install)
+          sed -i "s/^version\/code=.*/version\/code=${GITHUB_RUN_NUMBER}/" export_presets.cfg
+          mkdir -p ~/.config/godot
+          JH=$(dirname $(dirname $(readlink -f $(which java))))
+          for f in editor_settings-4.tres editor_settings-4.3.tres; do
+            printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\nexport/android/debug_keystore = "/tmp/debug.keystore"\nexport/android/debug_keystore_user = "androiddebugkey"\nexport/android/debug_keystore_pass = "android"\n' "${ANDROID_HOME:-/usr/lib/android-sdk}" "$JH" > ~/.config/godot/$f
+          done
+      - name: Import + Export APK
+        run: |
+          mkdir -p build
+          # pass 1 extracts the textures from the models, pass 2 compresses them (smaller APK)
+          godot --headless --import || true
+          godot --headless --import || true
+          # release build: smaller and faster than debug
+          godot --headless --export-release "Android" build/TownTycoon.apk
+          ls -la build
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Town Tycoon APK (latest)
+          files: build/TownTycoon.apk
