@@ -34,6 +34,15 @@ jobs:
           rm -f audio/jingle.ogg audio/jingle.ogg.import
           rm -f audio/foot_concrete.ogg* audio/foot_grass.ogg* audio/foot_run.ogg*
           test -z "$(find audio \( -name 'music_*.ogg*' -o -name 'dance_loop.ogg*' -o -name 'jingle.ogg*' \) -print -quit)"
+          # v83 licence purge: ALL unconfirmed old audio/art deleted.
+          # Every shipped sound/art/icon is original synth/procedural code;
+          # app icon is the original assets/icon.png from the code zip.
+          rm -f audio/*.ogg audio/*.ogg.import
+          rm -f audio/bike_engine.wav* audio/car_engine.wav* audio/race_engine.wav* audio/engine_end.wav* audio/engine_start.wav* audio/gun_pistol.wav* audio/gun_reload.wav* audio/gun_rifle.wav* audio/gun_shotgun.wav* audio/gun_smg.wav* audio/gun_sniper.wav* audio/nitro_soft.wav* audio/oar.wav* audio/thunder.wav*
+          rm -rf assets/art assets/fx assets/icons
+          mkdir -p assets/art assets/fx assets/icons
+          test -z "$(find audio -name '*.ogg*' -print -quit)"
+          test -z "$(find assets/art assets/fx assets/icons -name '*.png*' -print -quit)"
           test -f assets/icon.png && test -d assets/art && test -d audio
           ls
       - name: Setup templates + signing + Android settings
