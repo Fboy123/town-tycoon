@@ -136,6 +136,7 @@ Exit code is the number of failed checks; the suite must be green before packagi
 | v84 | 2026-12-31 | First-person, weapon wheel/mods, train/metro/cable car, underwater/submarine, stock market/internet, character switch, sports/cinema |
 | v85 | 2026-12-31 | Jungle/desert/grass/trees systems, realistic vehicle collision, parachute, casino/nightclub, deep mods, Palmshore, storm, fire brigade |
 | v86 | 2026-12-31 | Original distinct voices/engines/horns/drift sound (free audio-synthesis techniques), realistic cars/bikes detail and handling, full phone apps with taxi/selfie/gallery/notifications, realistic clouds with no ground/water shadow blobs, swimming buttons, controls/maps audit, grounding audit so tyres and feet never sink, professional README |
+| v87 | 2026-12-31 | Max-realistic cars/bikes detail, materials, handling and interior customise; graphics/character/voice/animation depth; school/office interiors, festival seasons and city snow; harbour island (Coral Cay) with ferry; NPC relationships; grounding/perf audit fixes. No online multiplayer |
 
 Earlier versions (v4–v62) built the supermarket tycoon, open city, vehicles,
 animals, weather and story foundations; their detailed history is preserved in
