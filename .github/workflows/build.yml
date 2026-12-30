@@ -20,6 +20,12 @@ jobs:
             D=$(dirname "$(find /tmp/ex -name project.godot | head -1)")
             cp -a "$D"/. .
           fi
+          # v70: ALL old 3D models removed - every model is code-built now.
+          # Asset zips still carry the old GLB/FBX/OBJ files + Mixamo anim
+          # library; delete them before import so they never reach the APK.
+          rm -rf assets/models assets/anims
+          test -z "$(find assets audio \( -name '*.glb' -o -name '*.gltf' -o -name '*.fbx' -o -name '*.obj' \) -print -quit)"
+          test -f assets/icon.png && test -d assets/art && test -d audio
           ls
       - name: Setup templates + signing + Android settings
         run: |
