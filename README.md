@@ -1,1 +1,151 @@
-# town-tycoon
+# Town Tycoon: Open World
+
+> **HAR CHEEZ TOOTTI HAI — everything breaks.** Trees fall, lamps bend and go dark,
+> hydrants spray, gas pumps explode, containers crack, houses and buildings take
+> staged damage. Nothing in this town is only decoration. Walk away, and the town
+> slowly repairs itself — so you can break it again.
+
+Town Tycoon: Open World is an original open-world tycoon/action game for Android,
+built with **Godot 4.3 (GDScript, GL Compatibility)** and designed to run smoothly
+on mid-range phones (developed and phone-tested against the Poco X3 Pro / Adreno 640
+class of hardware). Start with a supermarket, grow a business empire, explore a
+living town and its districts, drive, fly, sail, race, and follow an original story.
+
+All models, characters, vehicles, sounds, music and art in the current game are
+**original and code-generated** (see [LICENSES.md](LICENSES.md) and
+[CREDITS.md](CREDITS.md)). No third-party game assets, brands or recordings ship
+in the APK.
+
+## Highlights
+
+- **Everything destructible** — 27+ categories with crack → lean → fallen stages,
+  pooled debris, far-only auto-repair and save-serialised damage. Shops and mission
+  buildings are protected so the game can never soft-lock.
+- **Living open world** — city, Maple Town, Market Row, Downtown, Mirror Lake,
+  Sunfall Beach, Amber Dunes desert, Pinewood Forest, Emerald Jungle, Frostpeak
+  Pass snow, Greenfields, harbour, North Hills and the second town of Palmshore.
+  Day/night cycle, weather (rain, storm, fog, snow, heat), seasons and storms.
+- **Business tycoon** — supermarket and tailor shop, staff, customers, stock,
+  suppliers, price wars, credit score, properties, safehouses, business upgrades
+  and empire titles from Starter to Town Tycoon.
+- **Story and missions** — three story acts with cutscene camera and dialogue
+  choices, a bank heist, races, escort, demolition, rescue, mega-mart shift,
+  harbour lease, side activities (taxi, ambulance, fire, vigilante), stunt jumps,
+  hidden packages, ghost races and weekly challenges.
+- **Vehicles** — 100 vehicle ids including 24 original sports cars and 24 original
+  sports bikes, trucks, bus, boats, mini-submarine, helicopter, plane, train,
+  metro and cable car. Per-class handling, suspension, surfaces, crash damage,
+  realistic collision momentum, drifting with smoke/skid marks/screech, deep
+  modification (engine/brake/suspension/armour/turbo) and customisation
+  (colour/spoiler/tyres/neon/plate). Drivers and riders sit properly with hands
+  on the wheel/handlebar/controls.
+- **People** — detailed code-built player and NPCs with varied faces, hair, outfits
+  and accessories, full animation, routines (home/work/shop/leisure), conversations,
+  reactions, traffic with lane discipline and signals, and fair police pursuit
+  (0–5 stars, roadblocks, spike strips, helicopter searchlight and rappel).
+- **Phone in hand** — tap PHONE and the character raises a real 3D phone. Contacts,
+  messages, calls, camera/selfie/gallery, map search and waypoint, taxi, bank,
+  radio (5 original stations), stock market, TownWeb browser, ghosts, challenges
+  and settings all work inside it, with notifications, ringtones and vibration.
+- **Sound** — every sound is original and synthesised in code: distinct NPC, player
+  and main-character voices, per-class engines and horns, drift screech that follows
+  slip/speed/surface, footsteps by surface, weather, ambience, weapons and
+  material collisions.
+- **Godmode and diagnostics** — godmode panel (money, wanted, teleport, time,
+  weather, vehicle spawn into free space) and an in-game diagnostic log that records
+  lag spikes, glitches and crashes with position/version/quality, exportable from
+  the pause menu so problems can be sent back and fixed from evidence.
+- **Accessibility and controls** — text/button scale, colourblind palettes, high
+  contrast, reduced shake/flash, one-handed layout, controls editor
+  (move/resize/reset), English and Roman Hinglish UI, quality presets
+  (Saver/Balanced/Sharp/Best) with dynamic resolution that recovers sharpness.
+
+## Controls
+
+| Action | Control |
+|---|---|
+| Move | Left joystick (push to edge to sprint) |
+| Camera | Drag right side of screen; CAMERA button cycles views incl. first-person |
+| Run / Jump / Crouch / Fight | On-screen buttons (contextual) |
+| Drive / Board / Use | Context prompt button near vehicles, doors and services |
+| Steering, pedals, handbrake, nitro, horn, lights | Driving cluster; steering scheme selectable in Settings |
+| Phone | PHONE button — character holds the phone, apps open inside it |
+| Menu | MENU hub (missions, dealer, customise, weapons, map, settings…) |
+| Pause / log export | Pause button → Export log |
+| Swim | STICK to move, DIVE / SURFACE / SPRINT buttons |
+| Plane / helicopter | UP / DOWN / FORWARD + TURN, one-tap TAKE OFF / LAND assist |
+| Parachute | Jump from height, joystick steers, flare to land |
+
+Buttons only appear when relevant, can be moved/resized in the controls editor,
+and reset to default at any time.
+
+## Districts
+
+Market Row · Downtown · Maple Town · South Hills · Mirror Lake · Sunfall Beach ·
+Amber Dunes · Pinewood Forest · Emerald Jungle · Frostpeak Pass · Greenfields ·
+Harbour · North Hills · Palmshore. District entry signs, minimap labels and
+entry toasts keep you oriented; the phone map shows the full world with search
+and waypoint routing.
+
+## Install and saves
+
+1. Download the APK from GitHub Releases → `latest`.
+2. Install it **over the old app** — the signing key is fixed, so saves are kept.
+3. A fresh install shows no Continue button until a real save exists.
+4. Saves are written atomically with a backup; older saves migrate forward.
+
+## Building
+
+The repo ships zips at the root. GitHub Actions (`.github/workflows/build.yml`,
+`barichello/godot-ci:4.3`) merges the asset zips with the current `vNN_code.zip`,
+deletes all legacy model/music/art files (with asserts, so the APK stays
+licence-clean), imports, exports the release APK and publishes it to Releases
+`latest`. Local tests:
+
+```
+godot --headless --path . res://tests/run_tests.tscn
+```
+
+Exit code is the number of failed checks; the suite must be green before packaging.
+
+## Version history
+
+| Version | Date | Highlights |
+|---|---|---|
+| v63 | 2026-12-30 | Crash/lag root-cause fixes, streaming, shaders, night headlights |
+| v64 | 2026-12-30 | Water/rainy-road realism, foam, wet shore, terrain, overcast |
+| v65 | 2026-12-30 | Real lamps, explorable houses, fight/gun polish, desert/jungle, boat/air fixes |
+| v66 | 2026-12-30 | Mist/moon glitter, grass, foot-slide match, destructible props, code character, Snow Pass |
+| v67 | 2026-12-30 | Dynamic-resolution anti-trap, heli/desert/outfit fixes, Day Report counters |
+| v68 | 2026-12-30 | 10 free repos studied (equivalents built), character rebuild, Fx, skid-mark draw fix |
+| v69 | 2026-12-30 | Log-driven streaming budget, 6 explorable houses, all buildings destructible, new boats/air, cameras, clouds, traffic lanes |
+| v70 | 2026-12-30 | **All old 3D models removed** (APK ~198 MB → ~50 MB), Phase 1 feel, everything-destructible signature |
+| v71 | 2026-12-30 | Phase 2 vehicles/physics: handling classes, surfaces, tyre sound, crash stages; x3 speed feature removed |
+| v72 | 2026-12-30 | Phase 3 density: storefronts, stalls, parked cars, 7 interiors with services, weather life, 11 districts |
+| v73 | 2026-12-30 | Phase 4 story Act II, heist/races/activities, phone contacts/messages, radio, empire |
+| v74 | 2026-12-30 | Phase 5 graphics/sound: materials, neon, footsteps, ambience; legacy music replaced with original loops |
+| v75 | 2026-12-30 | Phone-evidence fix: performance step-down, compact HUD, detailed minimap, visual fixes, save-clobber bug |
+| v76 | 2026-12-30 | Phase 6 interiors depth, hotel/mall, living businesses, home customisation |
+| v77 | 2026-12-31 | Phase 7 harbour + North Hills, Act III harbour lease, ferry, quarry, radio tower |
+| v78 | 2026-12-31 | Phase 8 ghost races, share codes, weekly challenges, local leaderboards |
+| v79 | 2026-12-31 | Phase 9 polish, accessibility, English/Hinglish localisation, tutorial |
+| v80 | 2026-12-31 | Player/accessories, seated poses in every vehicle, vehicle detail, proper drifting |
+| v81 | 2026-12-31 | Character/NPC detail, animation, new UI, godmode panel, diagnostic log system |
+| v82 | 2026-12-31 | Graphics, NPC life routines, traffic and police AI fairness |
+| v83 | 2026-12-31 | Original synthesised sound, mission film quality, licence purge clean (APK 28.3 MB), 24 sports cars + 24 sports bikes, 3D phone in hand, mega-mart mission, pet, customise, map, controls editor |
+| v84 | 2026-12-31 | First-person, weapon wheel/mods, train/metro/cable car, underwater/submarine, stock market/internet, character switch, sports/cinema |
+| v85 | 2026-12-31 | Jungle/desert/grass/trees systems, realistic vehicle collision, parachute, casino/nightclub, deep mods, Palmshore, storm, fire brigade |
+| v86 | 2026-12-31 | Original distinct voices/engines/horns/drift sound (free audio-synthesis techniques), realistic cars/bikes detail and handling, full phone apps with taxi/selfie/gallery/notifications, realistic clouds with no ground/water shadow blobs, swimming buttons, controls/maps audit, grounding audit so tyres and feet never sink, professional README |
+
+Earlier versions (v4–v62) built the supermarket tycoon, open city, vehicles,
+animals, weather and story foundations; their detailed history is preserved in
+git history.
+
+## Licence and credits
+
+Current shipped content is original/code-generated. Remaining third-party items
+are the Godot engine (MIT) and a sea shader (MIT); free audio-synthesis and
+technique references are documented in [REPOS.md](REPOS.md), with full notices in
+[LICENSES.md](LICENSES.md) and [CREDITS.md](CREDITS.md). Techniques were learned
+from references; no other game's assets, names, map, vehicles or recordings are
+used. This README is updated and pushed with every version.
