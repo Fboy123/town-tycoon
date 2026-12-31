@@ -136,8 +136,9 @@ Exit code is the number of failed checks; the suite must be green before packagi
 | v84 | 2026-12-31 | First-person, weapon wheel/mods, train/metro/cable car, underwater/submarine, stock market/internet, character switch, sports/cinema |
 | v85 | 2026-12-31 | Jungle/desert/grass/trees systems, realistic vehicle collision, parachute, casino/nightclub, deep mods, Palmshore, storm, fire brigade |
 | v86 | 2026-12-31 | Original distinct voices/engines/horns/drift sound (free audio-synthesis techniques), realistic cars/bikes detail and handling, full phone apps with taxi/selfie/gallery/notifications, realistic clouds with no ground/water shadow blobs, swimming buttons, controls/maps audit, grounding audit so tyres and feet never sink, professional README |
-| v88 | 2026-12-31 | Full 3D vehicle/bike model rebuild: every car, bike, truck, bus and boat/aircraft sculpted with Blender 4.2.9 LTS (original designs, packed mesh data in data88/, +0 draws), realistic wheels/interiors/materials, damage/customise/seated pose preserved, screenshot-audited per class |
 | v87 | 2026-12-31 | Max-realistic cars/bikes detail, materials, handling and interior customise; graphics/character/voice/animation depth; school/office interiors, festival seasons and city snow; harbour island (Coral Cay) with ferry; NPC relationships; grounding/perf audit fixes. No online multiplayer |
+| v88 | 2026-12-31 | Full 3D vehicle/bike model rebuild: every car, bike, truck, bus and boat/aircraft sculpted with Blender 4.2.9 LTS (original designs, packed mesh data in data88/, +0 draws), realistic wheels/interiors/materials, damage/customise/seated pose preserved, screenshot-audited per class |
+| v89 | 2026-12-31 | Blender buildings batch: 24 original building types (houses/shops/towers/bank/hospital/police/school/hotel/mall and more, packed data89/, 2 draws each) with facade detail, staged destruction (crack/hole/collapse, protected shops, far auto-repair); urgent phone-FPS fix: manual low quality now truly lowers cost (shadows/glow off, far/traffic/ped caps, distance+screen-size culling, LOD, streaming prefetch, dynamic-resolution anti-trap, measured draw/prim budgets); vehicle body bend/crumple per impact zone, detachable panels, fire/smoke stages, handling; police witness/report-delay/search tactics; minimal driving buttons (extras behind MORE), centre-screen text cleared; Blender train/track/road detail and 6 gun classes in hand. Original designs only, no online |
 
 Earlier versions (v4–v62) built the supermarket tycoon, open city, vehicles,
 animals, weather and story foundations; their detailed history is preserved in
@@ -147,7 +148,7 @@ git history.
 
 Current shipped content is original/code-generated. Remaining third-party items
 are the Godot engine (MIT) and a sea shader (MIT); free audio-synthesis and
-technique references are documented in [REPOS.md](REPOS.md). Vehicle models from v88 are authored with Blender 4.2.9 LTS as a build-time tool only (original designs, no downloaded models); full notices in
+technique references are documented in [REPOS.md](REPOS.md). Vehicle (v88), building and train/road/gun (v89) models are authored with Blender 4.2.9 LTS as a build-time tool only (original designs, no downloaded models); full notices in
 [LICENSES.md](LICENSES.md) and [CREDITS.md](CREDITS.md). Techniques were learned
 from references; no other game's assets, names, map, vehicles or recordings are
 used. This README is updated and pushed with every version.
