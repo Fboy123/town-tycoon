@@ -20,30 +20,10 @@ jobs:
             D=$(dirname "$(find /tmp/ex -name project.godot | head -1)")
             cp -a "$D"/. .
           fi
-          # v70: ALL old 3D models removed - every model is code-built now.
-          # Asset zips still carry the old GLB/FBX/OBJ files + Mixamo anim
-          # library; delete them before import so they never reach the APK.
-          rm -rf assets/models assets/anims
-          test -z "$(find assets audio \( -name '*.glb' -o -name '*.gltf' -o -name '*.fbx' -o -name '*.obj' \) -print -quit)"
-          # v74: third-party music removed - all music is original
-          # synthesized loops in scripts/sfx.gd. Asset zips still carry
-          # the old playlist files; delete them before import so they
-          # never reach the APK (zips themselves are untouched).
-          rm -f audio/music_*.ogg audio/music_*.ogg.import
-          rm -f audio/dance_loop.ogg audio/dance_loop.ogg.import
-          rm -f audio/jingle.ogg audio/jingle.ogg.import
-          rm -f audio/foot_concrete.ogg* audio/foot_grass.ogg* audio/foot_run.ogg*
-          test -z "$(find audio \( -name 'music_*.ogg*' -o -name 'dance_loop.ogg*' -o -name 'jingle.ogg*' \) -print -quit)"
-          # v83 licence purge: ALL unconfirmed old audio/art deleted.
-          # Every shipped sound/art/icon is original synth/procedural code;
-          # app icon is the original assets/icon.png from the code zip.
-          rm -f audio/*.ogg audio/*.ogg.import
-          rm -f audio/bike_engine.wav* audio/car_engine.wav* audio/race_engine.wav* audio/engine_end.wav* audio/engine_start.wav* audio/gun_pistol.wav* audio/gun_reload.wav* audio/gun_rifle.wav* audio/gun_shotgun.wav* audio/gun_smg.wav* audio/gun_sniper.wav* audio/nitro_soft.wav* audio/oar.wav* audio/thunder.wav*
-          rm -rf assets/art assets/fx assets/icons
-          mkdir -p assets/art assets/fx assets/icons
-          test -z "$(find audio -name '*.ogg*' -print -quit)"
-          test -z "$(find assets/art assets/fx assets/icons -name '*.png*' -print -quit)"
-          test -f assets/icon.png && test -d assets/art && test -d audio
+          # v95 CODE-ONLY: no model bins, textures or audio ship.
+          rm -rf assets/models assets/anims assets/art assets/fx assets/icons audio data88 data89 data90 data91 data92
+          test -z "$(find . -path ./.godot -prune -o -type f \( -name '*.glb' -o -name '*.gltf' -o -name '*.fbx' -o -name '*.obj' -o -name '*.png' -o -name '*.ogg' -o -name '*.wav' -o -name '*.bin' \) -print -quit)"
+
           ls
       - name: Setup templates + signing + Android settings
         run: |
